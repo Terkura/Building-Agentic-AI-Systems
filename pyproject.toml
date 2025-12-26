@@ -1,0 +1,57 @@
+[tool.poetry]
+name = "building-agentic-ai-systems"
+version = "0.1.0"
+description = "Building Agentic AI Systems - Code repository with examples and implementations"
+authors = ["Anjanava Biswas", "Wrick Talukdar", "Mario Navarrete <mario.np@live.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = ">=3.10,<=3.13"
+# Core dependencies
+faker = "^20.0.0"
+jupyter = "^1.0.0"
+ipywidgets = "^8.1.0"
+
+# OpenAI and LLM frameworks
+openai = "^1.0.0"
+langchain-openai = "^0.3.1"
+crewai = "^0.80.0"
+
+# Agent frameworks
+langgraph = "^0.6.0"
+autogen-agentchat = "^0.4.2"
+autogen-ext = {extras = ["openai"], version = "^0.4.2"}
+
+# Memory management
+# Note: langmem may need to be installed manually if Git source fails
+# Try: pip install langmem or poetry add git+https://github.com/langchain-ai/langmem.git
+langmem = {git = "https://github.com/langchain-ai/langmem.git", branch = "main"}
+# pysqlite3-binary removed - not available for all platforms, install manually if needed
+
+# Deep learning and XAI
+torch = {version = "^2.0.0", optional = true}
+transformers = "^4.35.0"
+captum = {version = "^0.6.0", optional = true}
+
+# Visualization
+matplotlib = "^3.8.0"
+seaborn = "^0.13.0"
+
+# Data handling
+pydantic = "^2.5.0"
+
+[tool.poetry.extras]
+torch = ["torch", "captum"]
+memory = ["langmem"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+black = "^23.11.0"
+flake8 = "^6.1.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+
